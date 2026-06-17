@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Cache-control" content="no-cache">
+    <meta http-equiv="Cache" content="no-cache">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.json">
+    <title>小雨西游</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: #1A1A1A;
+            color: #AFAFAF;
+            font-size: 1rem;
+            overflow: hidden;
+        }
+
+        .container::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+
+        .container::-webkit-scrollbar-thumb {
+            background-color: rgba(180, 180, 180, 0.3);
+        }
+
+        .container::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(180, 180, 180, 0.8);
+        }
+
+        .container {
+            box-sizing: border-box;
+            border: 1px solid #AFAFAF;
+        }
+
+        .container_main {
+            margin-left: 3rem;
+            height: calc(100vh - 4rem);
+            background-color: black;
+            width: calc(100vw - 3rem);
+
+        }
+
+        .container_main_top {
+            margin: 0;
+            height: 20vh;
+            background-color: black;
+            width: 100%;
+            overflow: auto;
+        }
+
+        .container_main_bottom {
+            margin: 0;
+            height: calc(80vh - 4rem);
+            background-color: black;
+            width: 100%;
+            overflow: auto;
+        }
+
+        .container_bottom1 {
+            background-color: #1A1A1A;
+            position: fixed;
+            width: 100%;
+            bottom: 2rem;
+            height: 2rem;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+        }
+
+        .container_bottom1>div {
+            margin: 0.2rem;
+            margin-left: 0.5rem;
+            display: inline-block;
+        }
+
+        .container_bottom2 {
+            background-color: #1A1A1A;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            height: 2rem;
+        }
+
+        .container_bottom2 input {
+            margin: 0.2rem 0 0 0;
+            padding: 0 0 0 0;
+            font-size: 1rem;
+            height: 1.5rem;
+            border: 1px solid lightblue;
+            color: #fff;
+            vertical-align: middle;
+            background-color: rgba(0, 0, 0, 0);
+        }
+
+        .container_bottom2 input[type="text"] {
+            width: calc(100% - 8rem);
+        }
+
+        .container_bottom2 input[type="submit"] {
+            width: 3rem;
+        }
+
+        .container_bottom2 input[type="button"] {
+            width: 3rem;
+        }
+
+        .container_bottom2 input[type="submit"]:active {
+            border-color: red;
+            color: red;
+        }
+
+        .container_bottom2 input[type="button"]:active {
+            border-color: red;
+            color: red;
+        }
+
+        .container_sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 3rem;
+            height: calc(100vh - 4rem);
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .container_sidebar>div {
+            margin: 0.2rem;
+            margin-top: 0.8rem;
+            text-align: center;
+            word-break: break-all;
+        }
+
+        .container_extra {
+            border: none;
+            right: 2vh;
+            bottom: 55vh;
+            position: fixed;
+        }
+
+        .container_extra>div {
+            border: none !important;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .rainbow div {
+            user-select: none;
+            cursor: pointer;
+            box-sizing: border-box;
+            opacity: 0.7;
+        }
+
+        .rainbow div:active {
+            opacity: 1;
+        }
+
+        .rainbow div:nth-child(8n-7) {
+            border: 1px solid orchid;
+            color: orchid;
+        }
+
+        .rainbow div:nth-child(8n-6) {
+            border: 1px solid mediumpurple;
+            color: mediumpurple;
+        }
+
+        .rainbow div:nth-child(8n-5) {
+            border: 1px solid deepskyblue;
+            color: deepskyblue;
+        }
+
+        .rainbow div:nth-child(8n-4) {
+            border: 1px solid cyan;
+            color: cyan;
+        }
+
+        .rainbow div:nth-child(8n-3) {
+            border: 1px solid mediumspringgreen;
+            color: mediumspringgreen;
+        }
+
+        .rainbow div:nth-child(8n-2) {
+            border: 1px solid yellow;
+            color: yellow;
+        }
+
+        .rainbow div:nth-child(8n-1) {
+            border: 1px solid gold;
+            color: gold;
+        }
+
+        .rainbow div:nth-child(8n) {
+            border: 1px solid tomato;
+            color: tomato;
+        }
+
+        .mud {
+            font-size: 1rem;
+            /*font-size: 1.2vw;*/
+            margin: 0;
+            padding: 0;
+            white-space: pre;
+            font-family: 'Noto Sans Mono CJK SC', 'PingFang SC', 'STHeitiSC-Light', NSimSun, SimHei, monospace;
+            color: white;
+        }
+
+        .mud-elements {
+            cursor: pointer;
+        }
+
+        .mud-elements:hover {
+            text-decoration: underline;
+            color: aqua;
+        }
+
+
+        .mud-pop-shadow {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            opacity: .7;
+            background-color: #000;
+        }
+
+        .mud-pop-dialog {
+            position: fixed;
+            margin: auto;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 70vw;
+            height: 75vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            opacity: 1;
+            background-color: rgb(26, 26, 26);
+            border-radius: 3px;
+            box-shadow: 10px 10px 10px rgb(0 0 0 / 80%);
+            color: rgb(200, 200, 200);
+            font-size: 1rem;
+        }
+
+        .mud-pop-dialog::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+
+        .mud-pop-dialog::-webkit-scrollbar-thumb {
+            background-color: rgba(180, 180, 180, 0.3);
+        }
+
+        .mud-pop-dialog::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(180, 180, 180, 0.8);
+        }
+
+        .mud-pop-dialog * {
+            margin: 0;
+        }
+
+        .mud-pop-dialog .mud-pop-dialog-div {
+            padding: 0.7em 1em 0.7em 1em;
+            color: rgb(200, 200, 200);
+            background: rgb(26, 26, 26);
+        }
+
+        .mud-pop-dialog .mud-pop-dialog-title {
+            padding: 0.7em 1em 0.7em 1em;
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .mud-pop-dialog .mud-pop-dialog-button {
+            padding: 0.7em 1em 0.7em 1em;
+            user-select: none;
+            cursor: pointer;
+            background: linear-gradient(to left, rgb(26, 26, 26) 50%, rgb(60, 60, 60) 50%) right;
+            background-size: 200%;
+        }
+
+        .mud-pop-dialog .mud-pop-dialog-button:active {
+            transition: .2s ease-out;
+            background-position: left;
+        }
+
+        .mud-pop-dialog input {
+            border: none;
+            background: rgb(26, 26, 26);
+            color: rgb(200, 200, 200);
+            font-size: 1rem;
+            width: 100%;
+            outline: none;
+        }
+
+        .mud-pop-dialog input[type="text"] {
+            color: rgb(200, 255, 200);
+            padding: 0.7rem 1rem 0.7rem 1rem;
+            width: calc(100% - 1.4rem);
+        }
+
+        .mud-pop-dialog input[type="submit"],
+        .mud-pop-dialog input[type="button"] {
+            font-weight: bold;
+            color: rgb(255, 200, 200);
+            text-decoration: underline;
+        }
+
+        .mud-pop-dialog hr {
+            margin: 0.5rem 0 0.5rem 0;
+            padding: 0;
+            border: none;
+            height: 1px;
+            background-color: black;
+        }
+
+        .mud-pop-prompt {
+            position: fixed;
+            margin: auto;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            height: 20rem;
+            width: 25rem;
+            overflow-y: auto;
+            overflow-x: hidden;
+            opacity: 1;
+            background-color: rgb(26, 26, 26);
+            border-radius: 3px;
+            box-shadow: 10px 10px 10px rgb(0 0 0 / 80%);
+            color: rgb(200, 200, 200);
+            font-size: 1rem;
+        }
+
+        .mud-pop-prompt .mud-pop-prompt-title {
+            padding: 0.5rem 0.5rem 0.5rem 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .mud-pop-prompt hr {
+            margin: 0.2rem 0 0.2rem 0;
+            padding: 0;
+            border: none;
+            height: 1px;
+            background-color: black;
+        }
+
+        .mud-pop-prompt textarea {
+            resize: none;
+            border: none;
+            padding: 0.5rem 0.5rem 0.5rem 0.5rem;
+            background: rgb(26, 26, 26);
+            color: rgb(200, 255, 200);
+            font-size: 1rem;
+            outline: none;
+            width: calc(100% - 1rem);
+            height: 11rem;
+        }
+
+        .mud-pop-prompt input {
+            border: none;
+            background: rgb(26, 26, 26);
+            color: rgb(200, 200, 200);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .mud-pop-prompt input[type="submit"],
+        .mud-pop-prompt input[type="button"] {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: rgb(255, 200, 200);
+            padding: 0.5rem 1rem 0.5rem 1rem;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        .mud-pop-prompt input[type="button"]:active {
+            color: rgb(200, 200, 255);
+        }
+
+        .mud-pop-prompt input[type="text"] {
+            width: 100%;
+            color: rgb(200, 255, 200);
+            padding: 0.5rem 0.5rem 0.5rem 0.5rem;
+            width: calc(100% - 1rem);
+        }
+
+        .mud-joystick {
+            box-sizing: border-box;
+            border-top: 10px solid rgb(0 0 0 / 0%);
+            position: fixed;
+            background: none;
+        }
+        .mud-joystick:hover {
+            box-sizing: border-box;
+            border-top: 10px solid rgb(100 100 100 / 20%);
+        }
+
+        .mud-joystick-enabled {
+            background-color: #0A0 !important;
+        }
+
+        .mud-joystick>ul {
+            position: relative;
+            padding: 0;
+            width: 20em;
+            height: 20em;
+            border-radius: 10em;
+            list-style: none;
+            overflow: hidden;
+        }
+
+        .mud-joystick>ul>li {
+            box-sizing: border-box;
+            border: 1px solid #AFAFAF;
+            overflow: hidden;
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 10em;
+            height: 10em;
+            transform-origin: 0% 100%;
+            background-color: #777;
+            opacity: 0.5;
+        }
+
+        .mud-joystick>ul>li:hover,
+        .mud-joystick>ul>li:active {
+            opacity: 0.8;
+        }
+
+        .mud-joystick>ul>li:nth-child(8n-7) {
+            transform: rotate(-22.5deg) skewY(-45deg);
+        }
+
+        .mud-joystick>ul>li:nth-child(8n-6) {
+            transform: rotate(22.5deg) skewY(-45deg);
+        }
+
+        .mud-joystick>ul>li:nth-child(8n-5) {
+            transform: rotate(67.5deg) skewY(-45deg);
+        }
+
+        .mud-joystick>ul>li:nth-child(8n-4) {
+            transform: rotate(112.5deg) skewY(-45deg);
+        }
+
+        .mud-joystick>ul>li:nth-child(8n-3) {
+            transform: rotate(157.5deg) skewY(-45deg);
+        }
+
+        .mud-joystick>ul>li:nth-child(8n-2) {
+            transform: rotate(202.5deg) skewY(-45deg);
+        }
+
+        .mud-joystick>ul>li:nth-child(8n-1) {
+            transform: rotate(247.5deg) skewY(-45deg);
+        }
+
+        .mud-joystick>ul>li:nth-child(8n) {
+            transform: rotate(292.5deg) skewY(-45deg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container container_main">
+        <div class="container container_main_top">
+            <div id="mud_top" class="mud"></div>
+        </div>
+        <div class="container container_main_bottom">
+            <div id="mud_bottom" class="mud"></div>
+        </div>
+    </div>
+
+    <div class="container container_extra rainbow">
+    </div>
+
+    <div class="container container_sidebar rainbow">
+    </div>
+
+    <div class="container container_bottom1 rainbow">
+    </div>
+    <div class="container container_bottom2">
+        <form onsubmit="return false;">
+            <input type="button" id="mud_select" value="↓">
+            <input type="text" name="mud_text" id="mud_text" placeholder="请输入游戏指令" autocomplete="off">
+            <input type="submit" id="mud_send">
+        </form>
+    </div>
+    <!--debugger
+        <script src="./backup/eruda.min.js"></script>
+    <script>
+        eruda.init(); eruda.get("console").config.set("displayGetterVal", !0);
+    </script>
+    -->
+    <script src="./ansi_up.js"></script>
+    <script src="./ezmud.js"></script>
+    <script>
+        ((document) => {
+            const mud = new ezmud();
+            const ctlSidebar = document.querySelector('.container_sidebar');
+            const ctlbottom = document.querySelector('.container_bottom1');
+            const ctlExtra = document.querySelector('.container_extra');
+            const mudTop = document.querySelector('#mud_top');
+            const mudBottom = document.querySelector('#mud_bottom');
+            const mudSend = document.querySelector('#mud_send');
+            const mudText = document.querySelector('#mud_text');
+            const mudSelect = document.querySelector('#mud_select');
+            const ansi_up = new AnsiUp;
+
+            mudSelect.onclick = () => {
+                mudText.value = document.getSelection().toString();
+            }
+            // 自动连接 — 根据当前页面域名自动生成 WS 地址
+            const loc = window.location;
+            const wsProto = (loc.protocol === 'https:' ? 'wss:' : 'ws:');
+            const wsUrl = wsProto + '//' + loc.host + '/';
+            mudText.value = wsUrl;
+
+            // 调试：打印关键元素是否找到
+            console.log('[Init] mudTop:', !!document.querySelector('#mud_top'));
+            console.log('[Init] mudBottom:', !!document.querySelector('#mud_bottom'));
+            console.log('[Init] ansi_up:', typeof ansi_up);
+            console.log('[Init] mud:', typeof mud);
+
+            mudSend.onclick = () => {
+                let newSpan = document.createElement('span');
+                newSpan.className = 'mud-section mud-elements';
+                newSpan.innerText = mudText.value + "\n";
+                let elementText = mudText.value;
+                newSpan.addEventListener('click', (e) => { mud.ApiScript(e.target.innerText) });
+                mudBottom.appendChild(newSpan);
+                mud.ApiScript(mudText.value);
+                mudText.select();
+                document.querySelector('.container_main_bottom').scrollTop = document.querySelector('.container_main_bottom').scrollHeight;
+            }
+
+            mud.OnRenderEventHandler = (pMud, msg) => {
+                console.log('[Render] msg.length:', msg.original.length);
+                let msgHtml = ansi_up.ansi_to_html(msg.original);
+                console.log('[Render] html.length:', msgHtml.length, 'html:', msgHtml.substring(0, 200));
+                let newSpan = document.createElement('span');
+                newSpan.className = 'mud-section';
+                newSpan.innerHTML = msgHtml;
+                console.log('[Render] span.innerText:', newSpan.innerText.substring(0, 100));
+                for (let i = 0; i < newSpan.children.length; i++) {
+                    newSpan.children[i].innerText = newSpan.children[i].innerText.replace(/([a-zA-Z][a-zA-Z0-9_\- ]{0,200}[a-zA-Z0-9])/g, '{{span}}$1{{/span}}');
+                    newSpan.children[i].innerHTML = newSpan.children[i].innerHTML.replaceAll('{{/span}}', '</span>').replaceAll('{{span}}', '<span class="mud-elements">')
+                }
+                let mudElements = newSpan.getElementsByClassName('mud-elements');
+                for (let i = 0; i < mudElements.length; i++) {
+                    mudElements[i].addEventListener('click', () => {
+                        pMud.ApiDlgElementActive(mudElements[i].innerText)
+                    });
+                }
+                msg.element = newSpan;
+            }
+            mud.OnMudShowEventHandler = (pMud, msg) => {
+                // 调试信息：把收到的原始消息第一行直接显示在页面顶部
+                if (msg.element) {
+                    // 在 mud_bottom 最前面插入一行调试信息
+                    let debugDiv = document.createElement('div');
+                    debugDiv.style.cssText = 'position:fixed;top:0;left:0;right:0;background:lime;color:black;font-size:10px;padding:2px;z-index:9999;';
+                    debugDiv.innerText = 'SHOWING: ' + (msg.original ? msg.original.substring(0, 60) : 'null') + ' | isShow=' + msg.isShow;
+                    document.body.appendChild(debugDiv);
+                }
+                // 统一放到 mud_bottom，限制数量
+                if (mudBottom.getElementsByClassName('mud-section').length > 300) {
+                    for (let i = 0; i < 50 && mudBottom.children.length > 0; i++) {
+                        mudBottom.removeChild(mudBottom.firstChild);
+                    }
+                }
+                // 标题行不做特殊处理，也放到底部
+                if (msg.isShow) {
+                    if (msg.isShow) {
+                        console.log('[Show] actually appending');
+                        mudBottom.appendChild(msg.element);
+                        try {
+                            document.querySelector('.container_main_bottom').scrollTop = document.querySelector('.container_main_bottom').scrollHeight;
+                        } catch(e) {}
+                    } else {
+                        console.log('[Show] SKIPPED (isShow=false)');
+                    }
+            }
+
+            mud.OnCloseEventHandler = async (pMud, url) => {
+                await pMud.ApiSleep(5000);
+                pMud.ApiConnect(url);
+            }
+
+            mud.OnAddControlEventHandler = (pMud, actionName) => {
+                if (pMud.settings.controls.hasOwnProperty(actionName)) {
+                    let newControl = document.createElement('div');
+                    newControl.onclick = () => { pMud.ApiActiveControl(actionName) };
+                    newControl.innerText = actionName;
+                    switch ((pMud.settings.controls[actionName]).group) {
+                        case '0':
+                            ctlSidebar.appendChild(newControl);
+                            break;
+                        case '1':
+                            ctlbottom.appendChild(newControl);
+                            break;
+                        case '2':
+                            ctlExtra.appendChild(newControl);
+                            break;
+                    }
+                }
+            }
+            mud.OnDelControlEventHandler = (pMud, actionName) => {
+                for (let i = ctlSidebar.children.length - 1; i >= 0; i--) {
+                    if (ctlSidebar.children[i].innerText == actionName) {
+                        ctlSidebar.removeChild(ctlSidebar.children[i])
+                    }
+                }
+                for (let i = ctlbottom.children.length - 1; i >= 0; i--) {
+                    if (ctlbottom.children[i].innerText == actionName) {
+                        ctlbottom.removeChild(ctlbottom.children[i])
+                    }
+                }
+                for (let i = ctlExtra.children.length - 1; i >= 0; i--) {
+                    if (ctlExtra.children[i].innerText == actionName) {
+                        ctlExtra.removeChild(ctlExtra.children[i])
+                    }
+                }
+            }
+            mud.OnInitEndEventHandler = (pMud) => {
+                // === 默认点击行为 ===
+                const moveRule = ['north', 'east', 'west', 'south', 'northeast', 'southeast', 'southwest', 'northwest', 'up', 'down', 'in', 'out', 'enter', 'ENTER', '东', '西', '南', '北', '上', '下', '左', '右', '前', '后'];
+                for (let i in moveRule) {
+                    pMud.ApiSetRule({
+                        type: 'praviteRule', element: moveRule[i], actionName: 'direct', action: '{{cmd}}'
+                    });
+                }
+                // === 公共指令 ===
+                pMud.ApiSetRule({
+                    type: 'publicRule', actionName: '观察', action: 'look {{cmd}}'
+                });
+                pMud.ApiSetRule({
+                    type: 'publicRule', actionName: '搜索此物', action: 'examine {{cmd}}'
+                });
+                pMud.ApiSetRule({
+                    type: 'publicRule', actionName: '添加行为', action: `~~
+                    let a = await thisMud.ApiMudPrompt("添加行为","请输入语法描述(输入direct则点击即触发)", 'direct'); if (a == null) return;
+                    let b = await thisMud.ApiMudPrompt("添加行为","请输入语法", '{{cmd}}'); if (b == null) return;
+                    thisMud.ApiSetRule({type:'praviteRule',element:thisCmd,actionName:a,action:b});
+                `});
+                pMud.ApiSetRule({
+                    type: 'publicRule', actionName: '管理分组', action: `~~
+                    thisMud.ApiDlgElementGroup(thisCmd);
+                `});
+                // === 控件: 右侧(2) - 设置/字体 ===
+                pMud.ApiSetRule({
+                    type: 'controlRule', actionName: '设置', group: '2', action: `~~
+                    thisMud.ApiDlgControlCenter();
+                `});
+                pMud.ApiSetRule({
+                    type: 'controlRule', actionName: '字体', group: '2', action: `~~
+                    let a = await thisMud.ApiMudPrompt("字体大小","请输入字体大小", '16px'); if (a == null) return;
+                    self.document.documentElement.style.fontSize = a;
+                `});
+                pMud.ApiSetRule({
+                    type: 'controlRule', actionName: '连接', group: '2', action: `~~
+                    thisMud.ApiDlgConnect();
+                `});
+                // === 控件: 左侧(0) - 状态/摇杆/地图 ===
+                // 状态显示
+                pMud.ApiSetRule({
+                    type: 'controlRule', actionName: '状态', group: '0', action: `~~
+                if (self.document.querySelector('#hpDiv') == null) {
+                let hpDiv = self.document.createElement('div');
+                hpDiv.id = 'hpDiv'
+                hpDiv.className = 'container mud'
+                hpDiv.style.opacity = 0.8
+                hpDiv.style.position = 'fixed'
+                hpDiv.style.backgroundColor = '#000'
+                hpDiv.style.top = '5vh'
+                hpDiv.style.left = '5vw'
+                hpDiv.style.fontSize ='0.7rem'
+                hpDiv.style.padding = '0.5rem'
+                hpDiv.style.borderRadius = '8px'
+                hpDiv.style.maxWidth = '300px'
+                thisMud.ApiMudMoveable(hpDiv);
+                self.document.body.appendChild(hpDiv);
+                thisMud.ApiScript('status');
+                thisMud.ApiSetTrigger('显示状态', true)
+                thisMud.ApiSetTimer('显示状态', true, 15000)
+                } else {
+                let hpDiv = self.document.querySelector('#hpDiv');
+                hpDiv.parentNode.removeChild(hpDiv);
+                thisMud.ApiSetTrigger('显示状态', false)
+                thisMud.ApiSetTimer('显示状态', false)
+                }
+                `});
+                // 触发器：状态显示
+                pMud.ApiSetRule({
+                    type: 'triggerRule', actionName: '显示状态', action: `~~
+                if (self.document.querySelector('#hpDiv') != null) {
+                let regHp = RegExp('状态|属性|气血|内力|内力|体力', "igm");
+                if (regHp.test(msg.original)) {
+                    msg.isShow = false;
+                    self.document.querySelector('#hpDiv').innerHTML = msg.element.innerHTML;
+                }
+                }
+                `});
+                // 摇杆
+                pMud.ApiSetRule({
+                    type: 'controlRule', actionName: '摇杆', group: '0', action: `~~
+                    if (self.document.querySelector('#joyStickDiv') == null) {
+                    let joyStickDiv = self.document.createElement('div');
+                    joyStickDiv.id = 'joyStickDiv'
+                    joyStickDiv.style.position = 'fixed'
+                    joyStickDiv.style.bottom = '6rem'
+                    joyStickDiv.style.right = '1rem'
+                    joyStickDiv.style.fontSize = '12px'
+                    let actions=[
+                        (e)=>{thisMud.ApiScript(e.target.dataset.action||'北');},
+                        (e)=>{thisMud.ApiScript(e.target.dataset.action||'东北');},
+                        (e)=>{thisMud.ApiScript(e.target.dataset.action||'东');},
+                        (e)=>{thisMud.ApiScript(e.target.dataset.action||'东南');},
+                        (e)=>{thisMud.ApiScript(e.target.dataset.action||'南');},
+                        (e)=>{thisMud.ApiScript(e.target.dataset.action||'西南');},
+                        (e)=>{thisMud.ApiScript(e.target.dataset.action||'西');},
+                        (e)=>{thisMud.ApiScript(e.target.dataset.action||'西北');},
+                    ];
+                    thisMud.ApiMudJoyStick(joyStickDiv,actions);
+                    self.document.body.appendChild(joyStickDiv);
+                    thisMud.ApiSetTrigger('方向摇杆', true)
+                } else {
+                    let joyStickDiv = self.document.querySelector('#joyStickDiv');
+                    joyStickDiv.parentNode.removeChild(joyStickDiv);
+                    thisMud.ApiSetTrigger('方向摇杆', false)
+                }
+                `});
+                // 触发器：方向摇杆 — 解析中文方向
+                pMud.ApiSetRule({
+                    type: 'triggerRule', actionName: '方向摇杆', action: `~~
+                    if (self.document.querySelector('#joyStickDiv') == null) return;
+                    let regJoyStick = RegExp('(出口|方向|通)\\n', "ig");
+                    if (!regJoyStick.test(msg.original)) return;
+                    regJoyStick.lastIndex = 0;
+                    let parts = msg.original.split(regJoyStick);
+                    if (parts.length < 3) return;
+                    let dirText = parts[2] || '';
+                    self.document.querySelectorAll('#joyStickDiv>ul>li').forEach((node) => {
+                        delete node.dataset.action;
+                        node.classList.remove('mud-joystick-enabled');
+                        node.innerHTML = '';
+                    });
+                    let joymap = {
+                        '北': 0, 'north': 0, 'northup': 0, 'northdown': 0,
+                        '东北': 1, 'northeast': 1,
+                        '东': 2, 'east': 2, 'eastup': 2, 'eastdown': 2,
+                        '东南': 3, 'southeast': 3,
+                        '南': 4, 'south': 4, 'southup': 4, 'southdown': 4,
+                        '西南': 5, 'southwest': 5,
+                        '西': 6, 'west': 6, 'westup': 6,
+                        '西北': 7, 'northwest': 7,
+                        '上': 0, '下': 4,
+                    };
+                    // 匹配中文方向名或英文
+                    let matched = dirText.match(/[北东北东东南南西南西西北][北东北东东南南西南西西北]?|[uU][pP]|[dD][oO][wW][nN]|[nN][oO][rR][tT][hH]|[sS][oO][uU][tT][hH]|[eE][aA][sS][tT]|[wW][eE][sS][tT]/ig);
+                    if (matched) {
+                        for (let d of matched) {
+                            let clean = d.trim();
+                            if (joymap[clean] !== undefined) {
+                                self.document.querySelectorAll('#joyStickDiv>ul>li')[joymap[clean]].dataset.action = clean;
+                                self.document.querySelectorAll('#joyStickDiv>ul>li')[joymap[clean]].classList.add('mud-joystick-enabled');
+                                self.document.querySelectorAll('#joyStickDiv>ul>li')[joymap[clean]].innerText = clean;
+                            }
+                        }
+                    }
+                    // 显示摇杆提示
+                    let joyLabels = ['北','东北','东','东南','南','西南','西','西北'];
+                    let joyNodes = self.document.querySelectorAll('#joyStickDiv>ul>li');
+                    for (let i = 0; i < 8; i++) {
+                        if (joyNodes[i].dataset.action) {
+                            // already labeled
+                        }
+                    }
+                }
+                `});
+                // 背包
+                pMud.ApiSetRule({
+                    type: 'controlRule', actionName: '背包', group: '1', action: 'inventory'
+                });
+                // 地图
+                pMud.ApiSetRule({
+                    type: 'controlRule', actionName: '地图', group: '1', action: 'map'
+                });
+                // 查看
+                pMud.ApiSetRule({
+                    type: 'controlRule', actionName: '查看', group: '1', action: `~~
+                    thisMud.ApiScript('look '+self.document.getSelection().toString() || 'look');
+                `});
+                // 交易
+                pMud.ApiSetRule({
+                    type: 'controlRule', actionName: '交易', group: '1', action: 'trade'
+                });
+                // === 默认摇杆按钮文字 ===
+                setTimeout(() => {
+                    let joyLabels = ['北','东北','东','东南','南','西南','西','西北'];
+                    let joyNodes = self.document.querySelectorAll('#joyStickDiv>ul>li');
+                    for (let i = 0; i < 8; i++) {
+                        if (joyNodes[i] && !joyNodes[i].dataset.action) {
+                            joyNodes[i].innerText = joyLabels[i];
+                        }
+                    }
+                }, 500);
+
+            }
+            mud.ApiMudInit();
+            // 自动连接
+            mud.ApiConnect(mudText.value);
+            // 连接后发一个换行触发 MUD 响应
+            setTimeout(() => {
+                mud.ApiScript('\n');
+            }, 1000);
+
+
+
+
+
+        })(document)
+
+    </script>
+</body>
+
+
+</html>

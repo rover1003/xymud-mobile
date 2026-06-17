@@ -1,0 +1,14 @@
+{
+    "start_url": "index.html",
+    "name": "小雨西游",
+    "short_name": "小雨西游",
+    "icons": [
+        {
+            "src": "favicon.svg",
+            "purpose": "maskable any",
+            "type": "image/svg+xml",
+            "sizes": "any"
+        }
+    ],
+    "display": "fullscreen"
+}
